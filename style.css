@@ -1,0 +1,104 @@
+:root {
+    --bg: #0B0B0C;
+    --surf: #19191B;
+    --border: #2A2A2D;
+    --tx: #F5F5F6;
+    --tx2: #9C9CA3;
+    --red: #C81428;
+    --red2: #8B0000;
+    --red-soft: rgba(200, 20, 40, .12)
+}
+
+:root[data-theme="light"] {
+    --bg: #FAFAFA;
+    --surf: #FFFFFF;
+    --border: #E7E7EA;
+    --tx: #111113;
+    --tx2: #6b6b74
+}
+
+html,
+body {
+    background: var(--bg);
+    color: var(--tx);
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    scroll-behavior: smooth
+}
+
+body {
+    padding-bottom: env(safe-area-inset-bottom, 0px)
+}
+
+.surf {
+    background: var(--surf);
+    border: 1px solid var(--border)
+}
+
+.tx2 {
+    color: var(--tx2)
+}
+
+.redgrad {
+    background: linear-gradient(120deg, var(--red2), var(--red) 60%, #a8112a)
+}
+
+.chip {
+    transition: all .15s ease;
+    cursor: pointer
+}
+
+.chip:hover {
+    border-color: var(--red);
+    transform: translateY(-2px)
+}
+
+.chip.sel {
+    border-color: var(--red);
+    background: var(--red-soft)
+}
+
+.hide {
+    opacity: 0;
+    transform: translateY(6px);
+    pointer-events: none;
+    position: absolute;
+    width: 100%
+}
+
+.diag-step {
+    transition: all .25s ease
+}
+
+.btn-dark {
+    background: #101011;
+    border: 1px solid #2A2A2D
+}
+
+.btn-dark:hover {
+    border-color: var(--red)
+}
+
+.card-hi {
+    background: linear-gradient(160deg, var(--red2), var(--red))
+}
+
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px
+}
+
+.fab {
+    position: fixed;
+    bottom: 22px;
+    right: 22px;
+    z-index: 50
+}
+
+.themebtn {
+    position: fixed;
+    bottom: 22px;
+    left: 22px;
+    z-index: 50;
+    display: flex;
+    gap: 6px
+}

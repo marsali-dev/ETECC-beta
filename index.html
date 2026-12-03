@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Parcerias ETECC Telecom — Crescemos juntos</title>
+  <script src="/vendor/qrcode.min.js"></script>
+  <link rel="stylesheet" href="/style.css">
+</head>
+
+<body class="min-h-screen">
+
+  <!-- topbar -->
+  <div class="bg-black text-xs text-white/70 border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-6 h-9 flex items-center justify-between">
+      <div class="flex items-center gap-1"><span class="text-[var(--red)]">📍</span> Praia Grande / Mongaguá / Itanhaém
+        / Peruíbe</div>
+      <div class="flex items-center gap-4"><span>Área do cliente</span><span>f</span><span>◎</span></div>
+    </div>
+  </div>
+
+  <!-- nav -->
+  <nav class="redgrad sticky top-0 z-40 shadow-lg">
+    <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between text-white">
+      <div class="leading-none">
+        <div class="text-2xl font-black tracking-tight">=TECC</div>
+        <div class="text-[9px] tracking-[3px] text-white/70">TELECOM</div>
+      </div>
+      <div class="hidden lg:flex gap-7 text-sm font-medium">
+        <a href="#home" class="hover:text-white/80">Home</a>
+        <a href="#quemsomos" class="hover:text-white/80">Sobre Nós</a>
+        <a href="#parceria" class="hover:text-white/80">Parcerias</a>
+        <a href="#movel" class="hover:text-white/80">Chip Móvel</a>
+        <a href="#parceria" class="hover:text-white/80">Seja Parceiro</a>
+        <a href="#contato" class="hover:text-white/80">Contato</a>
+      </div>
+      <div class="flex gap-2">
+        <button onclick="showView('cliente')"
+          class="btn-dark text-white text-sm px-4 py-2 rounded-lg font-semibold">Portal Cliente</button>
+        <button onclick="showView('parceiro')"
+          class="btn-dark text-white text-sm px-4 py-2 rounded-lg font-semibold">Área do Parceiro</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ============ VIEW CLIENTE ============ -->
+  <main id="view-cliente">
+
+    <section id="home" class="redgrad relative overflow-hidden">
+      <div class="max-w-7xl mx-auto px-6 py-24 md:py-32 relative z-10">
+        <div class="text-white/80 text-xs font-bold tracking-widest mb-3">PROGRAMA DE PARCERIAS · ETECC TELECOM</div>
+        <h1 class="text-4xl md:text-6xl font-black text-white leading-[1.05] max-w-3xl">Vamos conectar novas oportunidades para a sua empresa.</h1>
+        <p class="text-white/85 mt-5 max-w-xl">Junte-se à ETECC Telecom e leve conectividade confiável a mais empresas do litoral. Queremos conhecer sua operação e construir uma parceria que faça sentido para os dois lados.</p>
+        <div class="flex flex-wrap gap-3 mt-8">
+          <a href="#parceria" class="bg-black text-white font-bold px-7 py-4 rounded-xl hover:bg-black/80">Propor uma parceria →</a>
+          <a href="#quemsomos" class="btn-dark text-white font-semibold px-7 py-4 rounded-xl">Conheça a ETECC</a>
+        </div>
+      </div>
+      <div class="absolute -right-24 -bottom-24 w-96 h-96 rounded-full bg-black/20 blur-3xl"></div>
+    </section>
+
+    <section id="parceria" class="max-w-7xl mx-auto px-6 py-20 grid lg:grid-cols-2 gap-12 items-start">
+      <div>
+        <div class="text-[var(--red)] text-xs font-bold tracking-widest mb-3">CONEXÕES QUE GERAM VALOR</div>
+        <h2 class="text-3xl md:text-4xl font-black leading-tight">Sua empresa tem interesse em construir algo com a ETECC?</h2>
+        <p class="tx2 mt-4 leading-relaxed">Conte um pouco sobre sua empresa e sobre a parceria que imagina. Nosso time comercial vai avaliar a proposta e entrar em contato.</p>
+        <div class="mt-8 space-y-4 text-sm">
+          <div class="surf rounded-lg p-4"><b>Presença regional</b><div class="tx2 mt-1">Atuação de Praia Grande a Peruíbe, com infraestrutura própria no litoral sul.</div></div>
+          <div class="surf rounded-lg p-4"><b>Relacionamento próximo</b><div class="tx2 mt-1">Uma equipe local para conversar sobre oportunidades e necessidades de cada operação.</div></div>
+        </div>
+      </div>
+      <form id="partnership-form" class="surf rounded-xl p-6 md:p-8 space-y-4" onsubmit="submitPartnership(event)">
+        <h3 class="text-xl font-bold">Apresente sua empresa</h3>
+        <div class="grid sm:grid-cols-2 gap-4">
+          <label class="text-sm">Empresa *<input name="empresa" required maxlength="160" class="w-full mt-1 bg-transparent surf rounded-lg px-3 py-3 outline-none" placeholder="Razão social ou nome fantasia"></label>
+          <label class="text-sm">CNPJ *<input name="cnpj" required inputmode="numeric" maxlength="18" class="w-full mt-1 bg-transparent surf rounded-lg px-3 py-3 outline-none" placeholder="00.000.000/0000-00"></label>
+          <label class="text-sm">Pessoa de contato *<input name="contato" required maxlength="120" class="w-full mt-1 bg-transparent surf rounded-lg px-3 py-3 outline-none" placeholder="Seu nome"></label>
+          <label class="text-sm">E-mail *<input name="email" type="email" required maxlength="160" class="w-full mt-1 bg-transparent surf rounded-lg px-3 py-3 outline-none" placeholder="voce@empresa.com.br"></label>
+          <label class="text-sm">WhatsApp *<input name="whatsapp" type="tel" required maxlength="30" class="w-full mt-1 bg-transparent surf rounded-lg px-3 py-3 outline-none" placeholder="(13) 99999-9999"></label>
+          <label class="text-sm">Tipo de parceria *<select name="tipo" required class="w-full mt-1 bg-[var(--surf)] surf rounded-lg px-3 py-3 outline-none"><option value="">Selecione</option><option>Indicação comercial</option><option>Revenda de serviços</option><option>Integração tecnológica</option><option>Parceria institucional</option><option>Outra proposta</option></select></label>
+        </div>
+        <label class="block text-sm">Como podemos colaborar?<textarea name="mensagem" rows="4" maxlength="2000" class="w-full mt-1 bg-transparent surf rounded-lg px-3 py-3 outline-none resize-y" placeholder="Conte brevemente sobre a oportunidade"></textarea></label>
+        <button type="submit" class="redgrad text-white font-bold px-5 py-3 rounded-lg">Enviar proposta</button>
+        <p id="partnership-status" class="text-sm tx2 min-h-5" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <!-- DIAGNÓSTICO -->
+    <section id="diag" class="max-w-2xl mx-auto px-6 py-20 hidden">
+      <div class="h-1.5 rounded-full surf overflow-hidden mb-8">
+        <div id="diag-bar" class="h-full redgrad" style="width:0%;transition:width .3s ease"></div>
+      </div>
+      <div id="diag-q1" class="diag-step">
+        <h3 class="text-xl font-bold mb-5">Quantos colaboradores tem a empresa?</h3>
+        <div class="grid grid-cols-2 gap-3">
+          <button onclick="pick('col','1–10')" class="chip surf rounded-xl p-5 text-left font-medium">1–10</button>
+          <button onclick="pick('col','11–50')" class="chip surf rounded-xl p-5 text-left font-medium">11–50</button>
+          <button onclick="pick('col','51–200')" class="chip surf rounded-xl p-5 text-left font-medium">51–200</button>
+          <button onclick="pick('col','200+')" class="chip surf rounded-xl p-5 text-left font-medium">200+</button>
+        </div>
+      </div>
+      <div id="diag-q2" class="diag-step hide">
+        <h3 class="text-xl font-bold mb-5">Qual a dependência da nuvem?</h3>
+        <div class="grid gap-3">
+          <button onclick="pick('nuvem','Baixa')" class="chip surf rounded-xl p-5 text-left">Baixa — uso local</button>
+          <button onclick="pick('nuvem','Média')" class="chip surf rounded-xl p-5 text-left">Média — híbrido</button>
+          <button onclick="pick('nuvem','Alta')" class="chip surf rounded-xl p-5 text-left">Alta — 100%
+            cloud/SaaS</button>
+        </div>
+      </div>
+      <div id="diag-q3" class="diag-step hide">
+        <h3 class="text-xl font-bold mb-5">Segmento</h3>
+        <div class="grid grid-cols-3 gap-3">
+          <button onclick="pick('seg','Varejo')" class="chip surf rounded-xl p-4 text-sm">Varejo</button>
+          <button onclick="pick('seg','Saúde')" class="chip surf rounded-xl p-4 text-sm">Saúde</button>
+          <button onclick="pick('seg','Educação')" class="chip surf rounded-xl p-4 text-sm">Educação</button>
+          <button onclick="pick('seg','Indústria')" class="chip surf rounded-xl p-4 text-sm">Indústria</button>
+          <button onclick="pick('seg','Serviços')" class="chip surf rounded-xl p-4 text-sm">Serviços</button>
+          <button onclick="pick('seg','Outro')" class="chip surf rounded-xl p-4 text-sm">Outro</button>
+        </div>
+      </div>
+      <div id="diag-result" class="diag-step hide"></div>
+    </section>
+
+    <!-- PLANOS -->
+    <section id="planos" class="max-w-7xl mx-auto px-6 py-20">
+      <div class="text-center mb-10">
+        <div class="text-[var(--red)] text-xs font-bold tracking-widest mb-2">SOLUÇÕES PARA SUA EMPRESA</div>
+        <h2 class="text-3xl font-black">ETECC EMPRESA</h2>
+      </div>
+      <div id="planos-grid" class="grid md:grid-cols-3 gap-5"></div>
+      <div class="grid md:grid-cols-3 gap-5 mt-10">
+        <div class="card-hi rounded-xl p-6 text-white">
+          <div class="font-bold mb-1">Suporte exclusivo</div>
+          <div class="text-sm text-white/85">Suporte técnico 24h sempre pronto para atender às suas necessidades.</div>
+        </div>
+        <div class="surf rounded-xl p-6">
+          <div class="font-bold mb-1">Estabilidade</div>
+          <div class="text-sm tx2">Presença online constante e confiável, sem oscilações.</div>
+        </div>
+        <div class="card-hi rounded-xl p-6 text-white">
+          <div class="font-bold mb-1">Link Dedicado</div>
+          <div class="text-sm text-white/85">Conexão ininterrupta e velocidade máxima para sua operação.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PLANOS MÓVEIS -->
+    <section id="movel" class="max-w-7xl mx-auto px-6 py-20">
+      <div class="text-center mb-12">
+        <div class="text-[var(--red)] text-xs font-bold tracking-widest mb-2">NOSSOS PLANOS DE CHIP MÓVEL</div>
+        <h2 class="text-3xl font-black">Para empresas</h2>
+        <p class="tx2 text-sm mt-2 max-w-xl mx-auto">Planos de Telefonia Móvel Sob Medida para o Seu Negócio —
+          Conectividade e Eficiência para Empresas</p>
+      </div>
+      <div id="movel-grid" class="grid md:grid-cols-3 gap-6"></div>
+    </section>
+
+    <!-- ONBOARDING -->
+    <section id="onboard" class="max-w-lg mx-auto px-6 pb-20 hidden">
+      <div class="surf rounded-2xl p-8">
+        <h3 id="ob-title" class="text-xl font-bold mb-5">Quero minha proposta</h3>
+        <div id="ob-step1">
+          <label class="text-sm tx2">CNPJ</label>
+          <input id="cnpj" maxlength="18" placeholder="00.000.000/0000-00"
+            class="w-full mt-1 mb-1 bg-transparent surf rounded-lg px-4 py-3 outline-none" oninput="maskCnpj(this)">
+          <div id="cnpj-status" class="text-xs tx2 h-4"></div>
+          <div id="autofill" class="hidden mt-3 space-y-2 text-sm">
+            <div class="surf rounded-lg p-3"><span class="tx2">Razão Social:</span> <b id="af-razao"></b></div>
+            <div class="surf rounded-lg p-3"><span class="tx2">Endereço:</span> <b id="af-end"></b></div>
+            <div class="surf rounded-lg p-3"><span class="tx2">Ramo:</span> <b id="af-ramo"></b></div>
+            <input id="nome" placeholder="Nome do responsável"
+              class="w-full bg-transparent surf rounded-lg px-4 py-3 outline-none mt-2">
+            <input id="whats" placeholder="WhatsApp (com DDD)"
+              class="w-full bg-transparent surf rounded-lg px-4 py-3 outline-none">
+            <button onclick="submitLead()"
+              class="redgrad text-white font-bold w-full py-3 rounded-lg mt-2">Enviar</button>
+          </div>
+        </div>
+        <div id="ob-success" class="hidden text-center py-6">
+          <div class="text-3xl mb-3">✅</div>
+          <p class="font-bold">Recebemos seu pedido!</p>
+          <p class="tx2 text-sm mt-1">Um especialista ETECC entra em contato via WhatsApp em até 2h úteis.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUEM SOMOS / CONTATO -->
+    <section id="quemsomos" class="redgrad">
+      <div id="contato" class="max-w-7xl mx-auto px-6 py-16 grid md:grid-cols-3 gap-10 text-white">
+        <div>
+          <h3 class="font-bold text-lg mb-3">Quem somos?</h3>
+          <p class="text-sm text-white/85">A ETECC Telecom é a maior empresa de fibra óptica do litoral sul, atendendo
+            de Peruíbe a Praia Grande. Com mais de 27 anos de experiência, mais de 3.000 km de rede implantada e
+            certificação internacional ISO 9001, levamos tecnologia, qualidade e confiança para milhares de clientes
+            todos os dias.</p>
+        </div>
+        <div class="text-center">
+          <div class="text-2xl font-black">=TECC</div>
+          <div class="text-[9px] tracking-[3px] text-white/70 mb-4">TELECOM</div>
+          <div class="flex justify-center gap-3"><span
+              class="w-9 h-9 rounded-full bg-black/30 flex items-center justify-center">f</span><span
+              class="w-9 h-9 rounded-full bg-black/30 flex items-center justify-center">◎</span></div>
+        </div>
+        <div>
+          <h3 class="font-bold text-lg mb-3">Fale conosco!</h3>
+          <div class="text-sm space-y-2 text-white/85">
+            <div>📞 (13) 3421-1999</div>
+            <div>✉️ contato@eteccnet.com.br</div>
+            <div>🕒 Seg a Sex: 9h–18h · Sáb: 9h–13h</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ VIEW PARCEIRO ============ -->
+  <main id="view-parceiro" class="hidden max-w-7xl mx-auto px-6 py-10">
+    <h2 class="text-2xl font-black mb-6">Portal do Parceiro</h2>
+    <div class="grid md:grid-cols-4 gap-6">
+      <aside class="md:col-span-1 space-y-1">
+        <button onclick="showTab('links')" class="pt-tab w-full text-left px-4 py-2.5 rounded-lg surf font-medium"
+          data-tab="links">🔗 Links & QR Code</button>
+        <button onclick="showTab('kanban')" class="pt-tab w-full text-left px-4 py-2.5 rounded-lg font-medium"
+          data-tab="kanban">📋 Indicações</button>
+        <button onclick="showTab('com')" class="pt-tab w-full text-left px-4 py-2.5 rounded-lg font-medium"
+          data-tab="com">💰 Comissões</button>
+        <div class="card-hi text-white rounded-lg p-4 mt-4">
+          <div class="text-xs text-white/80">Saldo disponível</div>
+          <div class="text-2xl font-black">R$ 2.340,00</div>
+        </div>
+      </aside>
+      <section class="md:col-span-3">
+        <div id="pt-links" class="pt-pane surf rounded-xl p-6">
+          <h3 class="font-bold mb-3">Gerar link de indicação</h3>
+          <input id="camp" placeholder="Nome da campanha/cliente (opcional)"
+            class="w-full bg-transparent surf rounded-lg px-4 py-2.5 mb-3 outline-none">
+          <button onclick="genLink()" class="redgrad text-white font-bold px-5 py-2.5 rounded-lg">Gerar novo
+            link</button>
+          <div id="link-out" class="hidden mt-5 flex flex-col md:flex-row gap-5 items-start">
+            <div id="qr" class="surf p-3 rounded-lg"></div>
+            <div class="flex-1">
+              <div id="link-txt" class="surf rounded-lg px-3 py-2 text-sm break-all"></div>
+              <a id="wa-link" target="_blank"
+                class="inline-block mt-2 text-sm px-4 py-2 rounded-lg bg-[#22C55E] text-white font-bold">Enviar via
+                WhatsApp</a>
+            </div>
+          </div>
+        </div>
+        <div id="pt-kanban" class="pt-pane hidden grid md:grid-cols-3 gap-4">
+          <div>
+            <div class="text-sm font-bold mb-2 tx2">Em negociação</div>
+            <div class="surf rounded-lg p-3 mb-2 text-sm">Padaria Bom Sabor</div>
+            <div class="surf rounded-lg p-3 text-sm">Clínica VidaSaúde</div>
+          </div>
+          <div>
+            <div class="text-sm font-bold mb-2 text-[#10B981]">Instalado</div>
+            <div class="surf rounded-lg p-3 text-sm">Imob. Central</div>
+          </div>
+          <div>
+            <div class="text-sm font-bold mb-2 text-[var(--red)]">Cancelado</div>
+            <div class="surf rounded-lg p-3 text-sm">Auto Peças Rui</div>
+          </div>
+        </div>
+        <div id="pt-com" class="pt-pane hidden surf rounded-xl p-6">
+          <h3 class="font-bold mb-4">Extrato</h3>
+          <div class="space-y-2 text-sm">
+            <div class="flex justify-between border-b border-[var(--border)] pb-2"><span>Imob. Central —
+                instalação</span><b class="text-[#10B981]">+ R$ 380,00</b></div>
+            <div class="flex justify-between border-b border-[var(--border)] pb-2"><span>Padaria Bom Sabor — em
+                análise</span><span class="tx2">pendente</span></div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="bg-black text-white/60 text-xs">
+    <div class="max-w-7xl mx-auto px-6 h-14 flex items-center justify-between">
+      <div>Desenvolvido por <b class="text-white">J. Marsali</b></div>
+      <div>Política de Privacidade</div>
+    </div>
+  </footer>
+
+  <a href="https://wa.me/5513342119990" target="_blank"
+    class="fab w-14 h-14 rounded-full bg-[#25D366] flex items-center justify-center text-2xl shadow-lg">💬</a>
+  <div class="themebtn">
+    <button onclick="setTheme('dark')" class="w-8 h-8 rounded-full surf">☀</button>
+    <button onclick="setTheme('light')" class="w-8 h-8 rounded-full surf">☾</button>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+
+</html>
